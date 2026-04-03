@@ -14,16 +14,23 @@ export interface Post {
   slug: string;
   frontmatter: PostFrontmatter;
   content: string;
+  readingTime: number;
 }
 
 const POSTS_DIR = path.join(process.cwd(), "content/posts");
 
+function calculateReadingTime(content: string) {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
 export function getPostSlugs(): string[] {
   if (!fs.existsSync(POSTS_DIR)) return [];
+
   return fs
     .readdirSync(POSTS_DIR)
-    .filter((f) => f.endsWith(".mdx") || f.endsWith(".md"))
-    .map((f) => f.replace(/\.mdx?$/, ""));
+    .filter((file) => file.endsWith(".mdx") || file.endsWith(".md"))
+    .map((file) => file.replace(/\.mdx?$/, ""));
 }
 
 export function getPostBySlug(slug: string): Post | null {
@@ -32,8 +39,8 @@ export function getPostBySlug(slug: string): Post | null {
   const filePath = fs.existsSync(mdxPath)
     ? mdxPath
     : fs.existsSync(mdPath)
-    ? mdPath
-    : null;
+      ? mdPath
+      : null;
 
   if (!filePath) return null;
 
@@ -44,6 +51,7 @@ export function getPostBySlug(slug: string): Post | null {
     slug,
     frontmatter: data as PostFrontmatter,
     content,
+    readingTime: calculateReadingTime(content),
   };
 }
 
@@ -60,6 +68,6 @@ export function getAllPosts(): Post[] {
     .sort(
       (a, b) =>
         new Date(b.frontmatter.date).getTime() -
-        new Date(a.frontmatter.date).getTime()
+        new Date(a.frontmatter.date).getTime(),
     );
 }

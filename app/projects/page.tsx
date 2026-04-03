@@ -1,15 +1,31 @@
+import type { Metadata } from "next";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { getProjects, type Project } from "@/lib/github";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Projects — Greg Hayes",
-  description: "Open source projects and work by Greg Hayes.",
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: "Projects",
+    description: "Open source projects and work by Greg Hayes.",
+    openGraph: {
+      title: "Projects — Greg Hayes",
+      description: "Open source projects and work by Greg Hayes.",
+      url: "/projects",
+      images: ["/og-image.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Projects — Greg Hayes",
+      description: "Open source projects and work by Greg Hayes.",
+      images: ["/og-image.png"],
+    },
+  };
+}
 
 export default async function ProjectsPage() {
   let projects: Project[] = [];
+
   try {
     projects = await getProjects();
   } catch {
@@ -19,7 +35,6 @@ export default async function ProjectsPage() {
   return (
     <div className="min-h-screen pt-32 pb-24">
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
         <div className="mb-16">
           <p className="text-xs text-[#8b5cf6] tracking-widest uppercase font-medium mb-4">
             Work
@@ -31,12 +46,10 @@ export default async function ProjectsPage() {
             Projects
           </h1>
           <p className="text-lg text-[#888] max-w-2xl leading-relaxed">
-            A selection of open source work from GitHub. Sorted by recent
-            activity.
+            A selection of open source work from GitHub. Sorted by recent activity.
           </p>
         </div>
 
-        {/* Project count */}
         {projects.length > 0 && (
           <p className="text-sm text-[#555] mb-8">
             {projects.length} public repositories

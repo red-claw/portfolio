@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Mail, ArrowUpRight } from "lucide-react";
 import {
   GithubIcon,
@@ -5,32 +6,43 @@ import {
   TwitterXIcon,
 } from "@/components/ui/SocialIcons";
 
-export const metadata = {
-  title: "Contact — Greg Hayes",
-  description: "Get in touch with Greg Hayes.",
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: "Contact",
+    description: "Get in touch with Greg Hayes.",
+    openGraph: {
+      title: "Contact — Greg Hayes",
+      description: "Get in touch with Greg Hayes.",
+      url: "/contact",
+      images: ["/og-image.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Contact — Greg Hayes",
+      description: "Get in touch with Greg Hayes.",
+      images: ["/og-image.png"],
+    },
+  };
+}
 
 const socialLinks = [
   {
     label: "GitHub",
     handle: "@red-claw",
-    href: "#",
+    href: "https://github.com/red-claw",
     Icon: GithubIcon,
-    description: "Open source work",
   },
   {
     label: "LinkedIn",
     handle: "Greg Hayes",
     href: "#",
     Icon: LinkedinIcon,
-    description: "Professional profile",
   },
   {
     label: "Twitter / X",
     handle: "@greghayes",
     href: "#",
     Icon: TwitterXIcon,
-    description: "Thoughts and links",
   },
 ];
 
@@ -38,7 +50,6 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen pt-32 pb-24">
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
         <div className="mb-20 max-w-2xl">
           <p className="text-xs text-[#8b5cf6] tracking-widest uppercase font-medium mb-4">
             Contact
@@ -50,13 +61,11 @@ export default function ContactPage() {
             Get in touch
           </h1>
           <p className="text-lg text-[#888] leading-relaxed">
-            Open to interesting conversations, collaboration, and the occasional
-            well-reasoned argument about architecture decisions.
+            Open to interesting conversations, collaboration, and the occasional well-reasoned argument about architecture decisions.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Email CTA */}
           <div>
             <a
               href="mailto:hi@greghayes.com"
@@ -78,13 +87,11 @@ export default function ContactPage() {
                 />
               </div>
               <p className="text-sm text-[#888] leading-relaxed">
-                Best way to reach me. I read everything and reply to things that
-                make me think.
+                Best way to reach me. I read everything and reply to things that make me think.
               </p>
             </a>
           </div>
 
-          {/* Social links */}
           <div className="flex flex-col gap-4">
             {socialLinks.map(({ label, handle, href, Icon }) => (
               <a

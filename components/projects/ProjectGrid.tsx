@@ -1,5 +1,6 @@
 import { ProjectCard } from "./ProjectCard";
 import type { Project } from "@/lib/github";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface Props {
   projects: Project[];
@@ -17,8 +18,10 @@ export function ProjectGrid({ projects }: Props) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {projects.map((project) => (
-        <ProjectCard key={`${project.url}-${project.name}`} project={project} />
+      {projects.map((project, index) => (
+        <Reveal key={`${project.url}-${project.name}`} delay={index * 0.04}>
+          <ProjectCard project={project} />
+        </Reveal>
       ))}
     </div>
   );

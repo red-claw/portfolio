@@ -1,0 +1,55 @@
+---
+title: Building products without the theatre
+date: 2026-04-02
+excerpt: Shipping useful software means cutting ceremony, keeping feedback loops short, and resisting the urge to cosplay process.
+tags:
+  - product
+  - engineering
+  - teams
+draft: false
+---
+
+Most software work gets slower long before it gets harder.
+
+The usual culprit is theatre — status rituals that look like progress, architecture debates that never cash out into shipped code, and layers of abstraction added because they feel *important*.
+
+What tends to work better is boring:
+
+- shorten the loop between idea and user feedback
+- keep the number of moving parts low
+- make failure cheap and obvious
+- optimize for clarity over cleverness
+
+## The practical version
+
+A decent team does not need more ceremony. It needs fewer blind spots.
+
+```ts
+export function ship(value: string | null) {
+  if (!value) {
+    throw new Error("No value, no launch");
+  }
+
+  return {
+    status: "live",
+    value,
+    feedbackLoop: "short",
+  };
+}
+```
+
+That applies to product, code, and infrastructure.
+
+If a decision makes the system easier to reason about, easier to deploy, and easier to debug, it's probably the right one. If it mostly makes everyone feel sophisticated, it's probably bullshit.
+
+## The bar
+
+The bar is not *did we design a beautiful process?*
+
+The bar is:
+
+1. did we ship it?
+2. does it work?
+3. can we change it without regret?
+
+Everything else is decoration.
